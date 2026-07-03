@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dental Appointment Prediction — RubixML</title>
+</head>
+<body>
+
+<h2>Dental Appointment Prediction System</h2>
+<p>CC106 — Introduction to Machine Learning</p>
+<p><b>Student:</b> Romer Ecuben &nbsp;|&nbsp; <b>Section:</b> BS-INFOTECH 3C</p>
+
+<hr>
+
+<p>This system uses machine learning to predict whether a dental patient will miss their next appointment, and how many days until their next visit.</p>
+
+<br>
+
+<b>Classification Models</b> — Predicts: Will the patient miss their appointment? (Yes / No)
+<br><br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Model</th>
+    <th>Algorithm</th>
+    <th>Task</th>
+    <th>Run</th>
+  </tr>
+  <tr>
+    <td>Random Forest</td>
+    <td>100 Decision Trees, depth 10</td>
+    <td>Classification</td>
+    <td><a href="dental_classifier.php">Run Model</a></td>
+  </tr>
+  <tr>
+    <td>MLP Classifier</td>
+    <td>Neural Network 128→64→32, ReLU, Adam</td>
+    <td>Classification</td>
+    <td><a href="dental_mpl.php">Run Model</a></td>
+  </tr>
+</table>
+
+<br>
+
+<b>Regression Models</b> — Predicts: How many days until next visit?
+<br><br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Model</th>
+    <th>Algorithm</th>
+    <th>Task</th>
+    <th>Run</th>
+  </tr>
+  <tr>
+    <td>Gradient Boost</td>
+    <td>300 Regression Trees, lr=0.1</td>
+    <td>Regression</td>
+    <td><a href="dental_regressor.php">Run Model</a></td>
+  </tr>
+  <tr>
+    <td>MLP Regressor</td>
+    <td>Neural Network 64→32, Adam, LeastSquares</td>
+    <td>Regression</td>
+    <td><a href="dental_mpl_regressor.php">Run Model</a></td>
+  </tr>
+</table>
+
+<br><hr><br>
+
+<b>Dataset Features</b>
+<br><br>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>Feature</th>
+    <th>Description</th>
+  </tr>
+  <tr><td>days_since_last_visit</td><td>How long since the patient's last visit</td></tr>
+  <tr><td>visit_frequency</td><td>How often they visit per year</td></tr>
+  <tr><td>missed_rate</td><td>Percentage of past appointments missed</td></tr>
+  <tr><td>treatment_type</td><td>Type of dental treatment (1–5)</td></tr>
+  <tr><td>complaint_type</td><td>Type of complaint (1–5)</td></tr>
+  <tr><td>attendance_score</td><td>Overall attendance score (0–100)</td></tr>
+  <tr><td>treatment_repeat</td><td>Number of repeat treatments</td></tr>
+  <tr><td>age</td><td>Patient age</td></tr>
+</table>
+
+<br>
+
+<b>Target (Classifier):</b> missed_appointment — Yes / No<br>
+<b>Target (Regressor):</b> days_until_next_visit — number of days
+
+</body>
+</html>
